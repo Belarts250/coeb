@@ -2,60 +2,9 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { CSSProperties, useEffect, useState } from "react";
 import { newsArticles } from "@/lib/news";
-
-type NavigationItem = {
-  label: string;
-  href: string;
-  children?: NavigationItem[];
-};
-
-const navigation: NavigationItem[] = [
-  { label: "HOME", href: "/" },
-  {
-    label: "ABOUT US",
-    href: "/#about",
-    children: [
-      { label: "WELCOME MESSAGE BY DIRECTOR", href: "/#about" },
-      { label: "BACKGROUND", href: "/#about" },
-      { label: "GOAL, MISSION & OBJECTIVES", href: "/#mission" },
-      { label: "OUR TEAM", href: "/#about" },
-    ],
-  },
-  {
-    label: "PUBLICATIONS",
-    href: "/#publications",
-    children: [
-      { label: "PEER REVIEWED PUBLICATIONS", href: "/#publications" },
-      { label: "NEWSLETTERS", href: "/#news" },
-      {
-        label: "REPORTS",
-        href: "/#publications",
-        children: [
-          { label: "Biodiversity from Remant Forests of the Eastern Rwanda", href: "/#publications" },
-          { label: "Biodiversity from Nyandungu Ecological Park, Kigali City", href: "/#publications" },
-          { label: "Biodiversity from the Sites restored under COMBIO Project in Eastern Rwanda", href: "/#publications" },
-          { label: "Biodiversity from Kanyegenyege and Gishanda Marshlands, Eastern Rwanda", href: "/#publications" },
-          { label: "Biodiversity from Mukura Forest Reserve, Western Rwanda", href: "/#publications" },
-        ],
-      },
-      { label: "POLICY BRIEFS", href: "/#publications" },
-    ],
-  },
-  {
-    label: "OUR PROJECTS",
-    href: "/#projects",
-    children: [
-      { label: "Community Based Biodiversity Conservation Project (COMBIO)", href: "/#projects" },
-      { label: "Biodiversity Beers and Bags of Crisps (5Bs) Project", href: "/#projects" },
-      { label: "Legacy Tree Project", href: "/#projects" },
-      { label: "Promoting Climate Smart Agriculture", href: "/#projects" },
-      { label: "Diversity of Pollinating Diptera", href: "/#projects" },
-      { label: "Right Tree in the Right Place for the Right Purpose (RTRP)", href: "/#projects" },
-    ],
-  },
-];
+import { Footer, Navigation, UtilityBar } from "@/components/SiteChrome";
 
 const slides = [
   {
@@ -69,6 +18,10 @@ const slides = [
   {
     label: "Data & Knowledge",
     image: "https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=1600&q=80",
+  },
+  {
+    label: "Field work",
+    image: "/images/field.jpeg",
   },
 ] as const;
 
@@ -89,102 +42,6 @@ const partners = [
   { name: "Rwanda Ministry of Environment", image: "/minemaLogo.png", width: 1280, height: 456 },
   { name: "Rwanda National Commission for UNESCO", image: "/unescoComissionLogo.png", width: 752, height: 755 },
 ] as const;
-const currentYear = 2026;
-
-function UtilityBar() {
-  return (
-    <div className="utility-bar">
-      <div className="utility-inner">
-        <div className="utility-links">
-          <a href="#research">NATIONAL HERBARIUM OF RWANDA</a>
-          <a href="#nodes">RWANDA BIODIVERSITY INFORMATION SYSTEM</a>
-          <a href="#research">NATIONAL ZOOLOGICAL COLLECTION</a>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function Navigation() {
-  const [openMenu, setOpenMenu] = useState<string | null>(null);
-  const [mobileOpen, setMobileOpen] = useState(false);
-
-  useEffect(() => {
-    function closeOnOutsideClick(event: MouseEvent) {
-      if (!(event.target as HTMLElement).closest(".site-header")) {
-        setOpenMenu(null);
-        setMobileOpen(false);
-      }
-    }
-
-    document.addEventListener("click", closeOnOutsideClick);
-    return () => document.removeEventListener("click", closeOnOutsideClick);
-  }, []);
-
-  function renderItems(items: NavigationItem[], nested = false) {
-    return (
-      <ul className={nested ? "dropdown" : "nav-list"}>
-        {items.map((item) => (
-          <li className={`nav-item ${item.children ? "has-menu" : ""}`} key={item.label}>
-            <div className="nav-line">
-              <Link href={item.href} onClick={() => { setOpenMenu(null); setMobileOpen(false); }}>
-                {item.label}
-              </Link>
-              {item.children && (
-                <button
-                  type="button"
-                  aria-label={`Toggle ${item.label} menu`}
-                  aria-expanded={openMenu === item.label}
-                  onClick={() => setOpenMenu(openMenu === item.label ? null : item.label)}
-                >
-                  ▾
-                </button>
-              )}
-            </div>
-            {item.children && (
-              <div className={`menu-wrap ${openMenu === item.label ? "menu-open" : ""}`}>
-                {renderItems(item.children, true)}
-              </div>
-            )}
-          </li>
-        ))}
-      </ul>
-    );
-  }
-
-  return (
-    <header className={`site-header ${mobileOpen ? "mobile-open" : ""}`}>
-      <Link href="/" className="header-brand" aria-label="CoEB home">
-        <Image
-          className="header-logo-university"
-          src="/logo/UR-logo-white.png"
-          alt="University of Rwanda"
-          width={220}
-          height={100}
-          priority
-        />
-        <Image
-          className="header-logo-coeb"
-          src="/logo/CoEB-logo-white.png"
-          alt="Center of Excellence in Biodiversity and Natural Resource Management"
-          width={130}
-          height={100}
-          priority
-        />
-      </Link>
-      <button
-        className="hamburger"
-        type="button"
-        aria-expanded={mobileOpen}
-        aria-label="Toggle navigation"
-        onClick={() => setMobileOpen(!mobileOpen)}
-      >
-        <span /><span /><span />
-      </button>
-      <nav className="site-nav" aria-label="Main navigation">{renderItems(navigation)}</nav>
-    </header>
-  );
-}
 
 function Hero() {
   const [activeSlide, setActiveSlide] = useState(0);
@@ -209,10 +66,10 @@ function Hero() {
         ))}
       </div>
       <div className="hero-copy">
-        <span className="eyebrow"><span className="hero-globe" aria-hidden="true">◎</span> WELCOME TO CoEB</span>
-        <h2>BIODIVERSITY<br />FOR RWANDA&apos;S FUTURE</h2>
-        <p className="hero-subtitle">Center of Excellence in Biodiversity and Natural Resource Management</p>
-        <p>Advancing conservation science, building capacity and connecting biodiversity knowledge to policy and practice.</p>
+        <span className="eyebrow"><span className="hero-globe" aria-hidden="true">◎</span> WELCOME TO </span>
+        <h2>CENTER OF EXCELLENCE<br /> IN BIODIVERSITY AND NATURAL RESOURCES MANAGEMENT</h2>
+        {/* <p className="hero-subtitle">Center of Excellence in Biodiversity and Natural Resource Management</p> */}
+        <p>A UNESCO Category 2 Centre advancing science and policy for biodiversity conservation and sustainable natural resource management.</p>
         <div className="hero-actions">
           <a className="action" href="#research">Explore Our Work <span aria-hidden="true">→</span></a>
           <a className="action secondary" href="#contact">Partner With Us</a>
@@ -221,7 +78,6 @@ function Hero() {
           <div><b>2017</b><span>Established</span></div>
           <div><b>8</b><span>National Nodes</span></div>
           <div><b>1,000+</b><span>Students Reached</span></div>
-          <div><b>UNESCO</b><span>Category 2 Centre</span></div>
         </div>
       </div>
       <div className="slide-controls" aria-label={`Featured image: ${activeLabel}`}>
@@ -273,29 +129,117 @@ function PartnersCarousel() {
 }
 
 function NewsCards() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const total = newsArticles.length;
+  const extendedArticles = [...newsArticles, ...newsArticles];
+
+  useEffect(() => {
+    if (isPaused) return;
+    const timer = window.setInterval(() => {
+      setActiveIndex((current) => (current + 1) % total);
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, [isPaused, total]);
+
+  function handlePrev() {
+    setActiveIndex((current) => (current - 1 + total) % total);
+  }
+
+  function handleNext() {
+    setActiveIndex((current) => (current + 1) % total);
+  }
+
   return (
-    <div className="article-grid">
-      {newsArticles.map((article) => (
-        <Link className="article-card" href={`/news/${article.slug}`} key={article.slug}>
-          <div className="article-card-image">
-            <Image src={article.image} alt={article.imageAlt} fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" />
-            <span className="article-card-category">ARTICLE · {article.category}</span>
-            <h3>{article.title}</h3>
-          </div>
-          <div className="article-card-body">
-            <p>{article.excerpt}</p>
-            <div className="article-card-meta">
-              <span><strong>CoEB</strong><small>PUBLISHER</small></span>
-              <span><strong>{article.date}</strong><small>DATE</small></span>
-            </div>
-          </div>
-        </Link>
-      ))}
+    <div
+      className="news-slider"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocus={() => setIsPaused(true)}
+      onBlur={() => setIsPaused(false)}
+    >
+      <div className="news-slider-header">
+        <div className="news-slider-controls" aria-label="News carousel controls">
+          <button type="button" onClick={handlePrev} aria-label="Previous news article">
+            &lt;
+          </button>
+          <button type="button" onClick={handleNext} aria-label="Next news article">
+            &gt;
+          </button>
+        </div>
+      </div>
+
+      <div className="news-slider-viewport">
+        <div
+          className="news-slider-track"
+          style={{ "--news-index": activeIndex } as CSSProperties}
+        >
+          {extendedArticles.map((article, idx) => (
+            <Link
+              className="article-card"
+              href={`/news/${article.slug}`}
+              key={`${article.slug}-${idx}`}
+              aria-hidden={idx >= total}
+              tabIndex={idx >= total ? -1 : undefined}
+            >
+              <div className="article-card-image">
+                <Image
+                  src={article.image}
+                  alt={article.imageAlt}
+                  fill
+                  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+                />
+                <span className="article-card-category">ARTICLE · {article.category}</span>
+                <h3>{article.title}</h3>
+              </div>
+              <div className="article-card-body">
+                <p>{article.excerpt}</p>
+                <div className="article-card-meta">
+                  <span>
+                    <strong>CoEB</strong>
+                    <small>PUBLISHER</small>
+                  </span>
+                  <span>
+                    <strong>{article.date}</strong>
+                    <small>DATE</small>
+                  </span>
+                </div>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
 
 export default function Home() {
+  useEffect(() => {
+    const elements = document.querySelectorAll<HTMLElement>("[data-reveal]");
+    if (!elements.length) return;
+
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced || typeof IntersectionObserver === "undefined") {
+      elements.forEach((el) => el.setAttribute("data-reveal", "visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.setAttribute("data-reveal", "visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <main className="page">
       <UtilityBar />
@@ -303,13 +247,73 @@ export default function Home() {
       <h1 className="site-heading">Center of Excellence in Biodiversity and Natural Resource Management</h1>
       <Hero />
 
-      <section className="intro" id="mission">
-        <span className="eyebrow green">OUR MISSION</span>
-        <h2>“To enhance the knowledge of biodiversity and natural resource management for sustainable development.”</h2>
+      <section className="intro" id="mission" data-reveal="hidden">
+        <span className="eyebrow green">GOAL, MISSION &amp; OBJECTIVES</span>
+        <h2>“To enhance Biodiversity Conservation and natural resource management for sustainable development.”</h2>
         <p>CoEB acts as a clearing house for biodiversity data and information, promotes the understanding and monitoring of ecosystems, and strengthens science–policy linkages in Rwanda and the region.</p>
-        <a className="text-link" href="#about">Read the Director&apos;s Message →</a>
+        <a className="text-link" href="#director-message">Read the Director&apos;s Message →</a>
+
+        <div className="gmo-grid">
+          <article className="gmo-card" data-reveal="hidden" style={{ transitionDelay: "80ms" }}>
+            <span className="gmo-badge">01 · GOAL</span>
+            <h3>Goal</h3>
+            <p>
+              The goals of Center of Excellence in Biodiversity and Natural Resources Management (CoEB) as agreed by stakeholders in 2010 is: to encourage, enable and support stakeholders to generate and apply knowledge on biodiversity and natural resources for sustainable development.
+            </p>
+          </article>
+
+          <article className="gmo-card" data-reveal="hidden" style={{ transitionDelay: "160ms" }}>
+            <span className="gmo-badge">02 · MISSION</span>
+            <h3>Mission</h3>
+            <p>
+              The mission of CoEB is to enhance the knowledge of biodiversity and natural resource management for sustainable development.
+            </p>
+          </article>
+
+          <article className="gmo-card gmo-card-wide" data-reveal="hidden" style={{ transitionDelay: "240ms" }}>
+            <span className="gmo-badge">03 · OBJECTIVES</span>
+            <h3>Specific objectives of the CoEB:</h3>
+            <ul className="gmo-list">
+              <li>Enable stakeholders to generate knowledge through research and monitoring in biodiversity and natural resources.</li>
+              <li>Contribute to valorization of biodiversity and natural resources for sustainable development in Rwanda.</li>
+              <li>Enhance information sharing mechanisms in biodiversity and natural resources in Rwanda.</li>
+            </ul>
+          </article>
+        </div>
       </section>
 
+      <section className="content-section pale editorial-section" id="director-message" data-reveal="hidden">
+        <span className="eyebrow green">LEADERSHIP &amp; VISION</span>
+        <h2>Welcome Message by Director</h2>
+        <div className="editorial-layout">
+          <figure className="editorial-media director-media" data-reveal="hidden" style={{ transitionDelay: "100ms" }}>
+            <div className="editorial-image-wrap">
+              <Image
+                src="/images/director.jpeg"
+                alt="Associate Professor Venuste NSENGIMANA (PhD), Director of CoEB"
+                fill
+                sizes="(max-width: 900px) 100vw, 380px"
+              />
+            </div>
+            <figcaption className="editorial-caption">
+              <strong>Associate Professor Venuste NSENGIMANA (PhD)</strong>
+              <span>Director, Centre of Excellence in Biodiversity and Natural Resource Management (CoEB)</span>
+            </figcaption>
+          </figure>
+
+          <div className="editorial-body" data-reveal="hidden" style={{ transitionDelay: "180ms" }}>
+            <p>
+              Thank you for your interest in the Center of Excellence in Biodiversity and Natural Resource Management (CoEB). The Center of Excellence in Biodiversity and Natural Resource Management (CoEB) was launched in 2017 as a research center at the University of Rwanda. The Center acts as a clearing house for data and information on biodiversity and natural resources and promotes the understanding, monitoring and cataloging of biodiversity, ecosystem functioning and services, climate change impacts and adaptation, and science-policy linkages in Rwanda and the region.
+            </p>
+            <p>
+              The CoEB focuses on advancing science for biodiversity conservation and sustainable development in an interdisciplinary framework. Further, it acts as a hub for capacity building and knowledge generation on biodiversity conservation and natural resource management in the country in support of protected areas management, nature-based tourism, ecosystem restoration and nature-based solutions, gene-banking, water cycle management, climate smart agriculture, agrobiodiversity, ecosystem services including pollination, soil fertility, climate adaptation and resilience strategies, green growth strategies and carbon offsets and climate finance.
+            </p>
+            <p>
+              The CoEB has recently been scaled up to the UNESCO Category II of Centers of Excellence. As a Category 2 Center (C2C) under the auspices of UNESCO, the CoEB supports Rwanda and the region to address impacts of climate change and natural hazards, management of natural resources, loss of biodiversity, ecosystem services, and environmentally sustainable economic development.
+            </p>
+          </div>
+        </div>
+      </section>
       <section className="content-section" id="research">
         <span className="eyebrow green">WHAT WE DO</span>
         <h2>Research &amp; Focus Areas</h2>
@@ -331,81 +335,9 @@ export default function Home() {
         <NewsCards />
       </section>
 
-      <section className="content-section" id="publications">
-        <span className="eyebrow green">KNOWLEDGE &amp; RESOURCES</span>
-        <h2>Publications &amp; Reports</h2>
-        <p className="lead">Explore CoEB publications, newsletters, biodiversity reports and policy briefs.</p>
-        <div className="report-list">
-          {[
-            "Peer Reviewed Publications",
-            "Newsletters",
-            "Biodiversity from Remant Forests of the Eastern Rwanda",
-            "Biodiversity from Nyandungu Ecological Park, Kigali City",
-            "Biodiversity from the Sites restored under COMBIO Project in Eastern Rwanda",
-            "Biodiversity from Kanyegenyege and Gishanda Marshlands, Eastern Rwanda",
-            "Biodiversity from Mukura Forest Reserve, Western Rwanda",
-            "Policy Briefs",
-          ].map((title) => (
-            <a href="#publications" key={title}><span>{title}</span><span aria-hidden="true">→</span></a>
-          ))}
-        </div>
-      </section>
-
-      <section className="content-section pale" id="nodes">
-        <span className="eyebrow green">A NATIONAL NETWORK</span>
-        <h2>CoEB Nodes</h2>
-        <p className="lead">A consortium of eight Rwandan institutions — research bodies, higher learning institutions and government agencies — coordinated by the CoEB hub at the University of Rwanda.</p>
-        <div className="partners">
-          {partners.map((partner) => <span key={partner.name}>{partner.name}</span>)}
-        </div>
-      </section>
-
-      <section className="cta" id="projects">
-        <div>
-          <span className="eyebrow">GET INVOLVED</span>
-          <h2>Partner with CoEB</h2>
-          <p>We collaborate with researchers, government agencies, NGOs and communities to advance biodiversity conservation in Rwanda and the region.</p>
-        </div>
-        <a className="action" id="contact" href="mailto:info@coebiodiversity.ur.ac.rw">Contact Us</a>
-      </section>
-
       <PartnersCarousel />
 
-      <footer id="footer">
-        <div className="footer-about">
-          <strong>CoEB — Biodiversity &amp; Natural Resources</strong>
-          <p>A UNESCO Category 2 Centre advancing science, capacity and policy for biodiversity conservation and sustainable natural resource management.</p>
-        </div>
-        <div>
-          <b>Quick Links</b>
-          <a href="#about">About CoEB</a>
-          <a href="#research">Research</a>
-          <a href="#news">News &amp; Events</a>
-          <a href="#nodes">RBIS</a>
-        </div>
-        <div>
-          <b>Network</b>
-          <a href="#nodes">CoEB Nodes</a>
-          <a href="#partners">Partners</a>
-          <a href="https://www.unesco.org/" target="_blank" rel="noreferrer">UNESCO</a>
-          <a href="https://www.ur.ac.rw/" target="_blank" rel="noreferrer">University of Rwanda</a>
-        </div>
-        <div>
-          <b>Contact</b>
-          <span>P.O. Box 117, Huye, Rwanda</span>
-          <span>+250 788 769 652</span>
-          <a href="mailto:info@coebiodiversity.ur.ac.rw">info@coebiodiversity.ur.ac.rw</a>
-          <div className="footer-socials" aria-label="Social media links">
-            <a href="https://www.facebook.com/CoebRwanda/" target="_blank" rel="noreferrer" aria-label="CoEB on Facebook">f</a>
-            <a href="https://www.instagram.com/coebrwanda/" target="_blank" rel="noreferrer" aria-label="CoEB on Instagram">◎</a>
-            <a href="https://x.com/CoEBRwanda" target="_blank" rel="noreferrer" aria-label="CoEB on X">𝕏</a>
-            <a href="https://rw.linkedin.com/company/coeb-rwanda" target="_blank" rel="noreferrer" aria-label="CoEB on LinkedIn">in</a>
-          </div>
-        </div>
-        <div className="footer-bottom">
-          © {currentYear} Center of Excellence in Biodiversity and Natural Resource Management, University of Rwanda.
-        </div>
-      </footer>
+      <Footer />
     </main>
   );
 }

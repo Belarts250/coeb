@@ -82,13 +82,13 @@ const focusAreas = [
 ] as const;
 
 const partners = [
-  { name: "African Parks", image: "/AP Logo web_0.png", width: 220, height: 220 },
-  { name: "UNESCO", image: "/f4b7ae96f638eddc6425b5bdf4782c26.png", width: 604, height: 270 },
-  { name: "Botanic Gardens Conservation International", image: "/https___www.bgci.org_wp_wp-content_uploads_2021_03_bgci2cmyk-01.webp", width: 1920, height: 1080 },
-  { name: "International Union for Conservation of Nature", image: "/images.jfif", width: 225, height: 225 },
-  { name: "University of Rwanda", image: "/InsImg.gif", width: 1574, height: 651 },
-  { name: "Rwanda Ministry of Environment", image: "/Screenshot-2568-09-12-at-3-43-20-PM.png", width: 1280, height: 456 },
-  { name: "Rwanda National Commission for UNESCO", image: "/Screenshot-2568-09-12-at-3-46-53-PM.png", width: 752, height: 755 },
+  { name: "African Parks", image: "/apLogo.png", width: 220, height: 220 },
+  { name: "UNESCO", image: "/unescoLogo.png", width: 604, height: 270 },
+  { name: "Botanic Gardens Conservation International", image: "/bgciLogo.webp", width: 1920, height: 1080 },
+  // { name: "International Union for Conservation of Nature", image: "/iucnLogo.png", width: 225, height: 225 },
+  { name: "University of Rwanda", image: "/urLogo.gif", width: 1574, height: 651 },
+  { name: "Rwanda Ministry of Environment", image: "/minemaLogo.png", width: 1280, height: 456 },
+  { name: "Rwanda National Commission for UNESCO", image: "/unescoComissionLogo.png", width: 752, height: 755 },
 ] as const;
 const currentYear = 2026;
 

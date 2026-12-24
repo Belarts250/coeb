@@ -246,7 +246,7 @@ export function Footer() {
         </a>
       </div>
       <div>
-        <b>Contact</b>
+        <b>Address & Contact</b>
         <span>P.O. Box 117, Huye, Rwanda</span>
         {/* <span>+250 788 769 652</span> */}
         <a href="mailto:coeb@ur.ac.rw">coeb@ur.ac.rw</a>

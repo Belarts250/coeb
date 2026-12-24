@@ -3,8 +3,26 @@
 import Link from "next/link";
 import Image from "next/image";
 import { CSSProperties, useEffect, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { newsArticles } from "@/lib/news";
 import { Footer, Navigation, UtilityBar } from "@/components/SiteChrome";
+import { SocialUpdatesSection } from "@/components/SocialUpdatesSection";
+
+gsap.registerPlugin(ScrollTrigger);
+
+function renderAnimatedLetters(text: string) {
+  return text.split(" ").map((word, wordIndex, words) => (
+    <span className="hero-word" key={`${word}-${wordIndex}`}>
+      {word.split("").map((char, charIndex) => (
+        <span className="hero-letter" aria-hidden="true" key={`${char}-${charIndex}`}>
+          {char}
+        </span>
+      ))}
+      {wordIndex < words.length - 1 ? " " : ""}
+    </span>
+  ));
+}
 
 const slides = [
   {
@@ -67,17 +85,20 @@ function Hero() {
       </div>
       <div className="hero-copy">
         <span className="eyebrow"><span className="hero-globe" aria-hidden="true">◎</span> WELCOME TO </span>
-        <h2>CENTER OF EXCELLENCE<br /> IN BIODIVERSITY AND NATURAL RESOURCES MANAGEMENT</h2>
-        {/* <p className="hero-subtitle">Center of Excellence in Biodiversity and Natural Resource Management</p> */}
-        <p>A UNESCO Category 2 Centre advancing science and policy for biodiversity conservation and sustainable natural resource management.</p>
+        <h2 aria-label="CENTER OF EXCELLENCE IN BIODIVERSITY AND NATURAL RESOURCES MANAGEMENT">
+          {renderAnimatedLetters("CENTER OF EXCELLENCE")}
+          <br />
+          {renderAnimatedLetters("IN BIODIVERSITY AND NATURAL RESOURCES MANAGEMENT")}
+        </h2>
+        <p className="hero-desc">A UNESCO Category 2 Centre advancing science and policy for biodiversity conservation and sustainable natural resource management.</p>
         <div className="hero-actions">
           <a className="action" href="#research">Explore Our Work <span aria-hidden="true">→</span></a>
-          <a className="action secondary" href="#contact">Partner With Us</a>
+          <a className="action secondary" href="#footer">Partner With Us</a>
         </div>
         <div className="hero-metrics">
           <div><b>2017</b><span>Established</span></div>
           <div><b>8</b><span>National Nodes</span></div>
-          <div><b>1,000+</b><span>Students Reached</span></div>
+          <div><b>10,000+</b><span>Students Reached</span></div>
         </div>
       </div>
       <div className="slide-controls" aria-label={`Featured image: ${activeLabel}`}>
@@ -215,29 +236,175 @@ function NewsCards() {
 
 export default function Home() {
   useEffect(() => {
-    const elements = document.querySelectorAll<HTMLElement>("[data-reveal]");
-    if (!elements.length) return;
+    const mm = gsap.matchMedia();
 
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced || typeof IntersectionObserver === "undefined") {
-      elements.forEach((el) => el.setAttribute("data-reveal", "visible"));
-      return;
-    }
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const ctx = gsap.context(() => {
+        // Hero entrance + letter-by-letter title animation
+        const heroTl = gsap.timeline({ delay: 0.45 });
+        heroTl
+          .from(".hero .eyebrow", {
+            y: 18,
+            opacity: 0,
+            duration: 0.6,
+            ease: "power3.out",
+          })
+          .from(
+            ".hero-letter",
+            {
+              opacity: 0,
+              y: 18,
+              duration: 0.45,
+              stagger: 0.015,
+              ease: "power3.out",
+            },
+            "-=0.35"
+          )
+          .from(
+            ".hero-desc",
+            {
+              y: 20,
+              opacity: 0,
+              duration: 0.65,
+              ease: "power3.out",
+            },
+            "-=0.45"
+          )
+          .from(
+            ".hero-actions .action",
+            {
+              y: 16,
+              opacity: 0,
+              duration: 0.5,
+              stagger: 0.1,
+              ease: "power3.out",
+            },
+            "-=0.4"
+          )
+          .from(
+            ".hero-metrics > div",
+            {
+              y: 20,
+              opacity: 0,
+              duration: 0.55,
+              stagger: 0.08,
+              ease: "power3.out",
+            },
+            "-=0.35"
+          );
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.setAttribute("data-reveal", "visible");
-            observer.unobserve(entry.target);
-          }
+        // Goal, Mission & Objectives
+        gsap.from("#mission .gmo-card", {
+          y: 32,
+          opacity: 0,
+          duration: 0.75,
+          stagger: 0.14,
+          ease: "power3.out",
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: "#mission .gmo-grid",
+            start: "top 85%",
+            end: "bottom 12%",
+            toggleActions: "play reverse play reverse",
+          },
         });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-    );
 
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+        gsap.from("#mission .gmo-list li", {
+          y: 20,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.1,
+          ease: "power2.out",
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: "#mission .gmo-list",
+            start: "top 88%",
+            end: "bottom 12%",
+            toggleActions: "play reverse play reverse",
+          },
+        });
+
+        // Director Message Image: Slides right 582px, 1009ms, ease-out (cubic-bezier(0.49, 1, 0.89, 1) / power3.out)
+        gsap.from(".director-media", {
+          x: -582,
+          opacity: 0,
+          duration: 1.009,
+          ease: "power3.out",
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: "#director-message",
+            start: "top 82%",
+            end: "bottom 12%",
+            toggleActions: "play reverse play reverse",
+          },
+        });
+
+        gsap.from("#director-message .editorial-body p", {
+          x: 28,
+          opacity: 0,
+          duration: 0.8,
+          stagger: 0.14,
+          ease: "power3.out",
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: "#director-message",
+            start: "top 82%",
+            end: "bottom 12%",
+            toggleActions: "play reverse play reverse",
+          },
+        });
+
+        // Research & Focus Areas cards
+        gsap.from("#research .card", {
+          y: 28,
+          opacity: 0,
+          duration: 0.65,
+          stagger: 0.08,
+          ease: "power3.out",
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: "#research .cards",
+            start: "top 85%",
+            end: "bottom 12%",
+            toggleActions: "play reverse play reverse",
+          },
+        });
+
+        // Latest from CoEB & Partners
+        gsap.from("#news .news-slider", {
+          y: 28,
+          opacity: 0,
+          duration: 0.75,
+          ease: "power3.out",
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: "#news",
+            start: "top 85%",
+            end: "bottom 12%",
+            toggleActions: "play reverse play reverse",
+          },
+        });
+
+        gsap.from("#partners .partners-heading, #partners .partner-carousel", {
+          y: 24,
+          opacity: 0,
+          duration: 0.7,
+          stagger: 0.12,
+          ease: "power3.out",
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: "#partners",
+            start: "top 88%",
+            end: "bottom 10%",
+            toggleActions: "play reverse play reverse",
+          },
+        });
+      });
+
+      return () => ctx.revert();
+    });
+
+    return () => mm.revert();
   }, []);
 
   return (
@@ -247,14 +414,14 @@ export default function Home() {
       <h1 className="site-heading">Center of Excellence in Biodiversity and Natural Resource Management</h1>
       <Hero />
 
-      <section className="intro" id="mission" data-reveal="hidden">
+      <section className="intro" id="mission">
         <span className="eyebrow green">GOAL, MISSION &amp; OBJECTIVES</span>
         <h2>“To enhance Biodiversity Conservation and natural resource management for sustainable development.”</h2>
         <p>CoEB acts as a clearing house for biodiversity data and information, promotes the understanding and monitoring of ecosystems, and strengthens science–policy linkages in Rwanda and the region.</p>
         <a className="text-link" href="#director-message">Read the Director&apos;s Message →</a>
 
         <div className="gmo-grid">
-          <article className="gmo-card" data-reveal="hidden" style={{ transitionDelay: "80ms" }}>
+          <article className="gmo-card">
             <span className="gmo-badge">01 · GOAL</span>
             <h3>Goal</h3>
             <p>
@@ -262,7 +429,7 @@ export default function Home() {
             </p>
           </article>
 
-          <article className="gmo-card" data-reveal="hidden" style={{ transitionDelay: "160ms" }}>
+          <article className="gmo-card">
             <span className="gmo-badge">02 · MISSION</span>
             <h3>Mission</h3>
             <p>
@@ -270,7 +437,7 @@ export default function Home() {
             </p>
           </article>
 
-          <article className="gmo-card gmo-card-wide" data-reveal="hidden" style={{ transitionDelay: "240ms" }}>
+          <article className="gmo-card gmo-card-wide">
             <span className="gmo-badge">03 · OBJECTIVES</span>
             <h3>Specific objectives of the CoEB:</h3>
             <ul className="gmo-list">
@@ -282,11 +449,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="content-section pale editorial-section" id="director-message" data-reveal="hidden">
+      <section className="content-section pale editorial-section" id="director-message">
         <span className="eyebrow green">LEADERSHIP &amp; VISION</span>
         <h2>Welcome Message by Director</h2>
         <div className="editorial-layout">
-          <figure className="editorial-media director-media" data-reveal="hidden" style={{ transitionDelay: "100ms" }}>
+          <figure className="editorial-media director-media">
             <div className="editorial-image-wrap">
               <Image
                 src="/images/director.jpeg"
@@ -301,7 +468,7 @@ export default function Home() {
             </figcaption>
           </figure>
 
-          <div className="editorial-body" data-reveal="hidden" style={{ transitionDelay: "180ms" }}>
+          <div className="editorial-body">
             <p>
               Thank you for your interest in the Center of Excellence in Biodiversity and Natural Resource Management (CoEB). The Center of Excellence in Biodiversity and Natural Resource Management (CoEB) was launched in 2017 as a research center at the University of Rwanda. The Center acts as a clearing house for data and information on biodiversity and natural resources and promotes the understanding, monitoring and cataloging of biodiversity, ecosystem functioning and services, climate change impacts and adaptation, and science-policy linkages in Rwanda and the region.
             </p>
@@ -336,6 +503,8 @@ export default function Home() {
       </section>
 
       <PartnersCarousel />
+
+      <SocialUpdatesSection />
 
       <Footer />
     </main>

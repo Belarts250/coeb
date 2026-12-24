@@ -248,19 +248,19 @@ export function Footer() {
       <div>
         <b>Contact</b>
         <span>P.O. Box 117, Huye, Rwanda</span>
-        <span>+250 788 769 652</span>
-        <a href="mailto:info@coebiodiversity.ur.ac.rw">info@coebiodiversity.ur.ac.rw</a>
+        {/* <span>+250 788 769 652</span> */}
+        <a href="mailto:coeb@ur.ac.rw">coeb@ur.ac.rw</a>
         <div className="footer-socials" aria-label="Social media links">
-          <a href="https://www.facebook.com/CoebRwanda/" target="_blank" rel="noreferrer" aria-label="CoEB on Facebook">
+          <a href="https://www.facebook.com/profile.php?id=100010450780302" target="_blank" rel="noreferrer" aria-label="CoEB on Facebook">
             f
           </a>
           <a href="https://www.instagram.com/coebrwanda/" target="_blank" rel="noreferrer" aria-label="CoEB on Instagram">
             ◎
           </a>
-          <a href="https://x.com/CoEBRwanda" target="_blank" rel="noreferrer" aria-label="CoEB on X">
+          <a href="https://x.com/CoEBrwanda" target="_blank" rel="noreferrer" aria-label="CoEB on X">
             𝕏
           </a>
-          <a href="https://rw.linkedin.com/company/coeb-rwanda" target="_blank" rel="noreferrer" aria-label="CoEB on LinkedIn">
+          <a href="https://www.linkedin.com/company/coeb-rwanda/" target="_blank" rel="noreferrer" aria-label="CoEB on LinkedIn">
             in
           </a>
         </div>

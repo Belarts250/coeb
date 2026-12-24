@@ -30,8 +30,8 @@ export default function BackgroundPage() {
           <figure className="editorial-media campus-media">
             <div className="editorial-image-wrap">
               <Image
-                src="/images/coeb-campus-placeholder.jpg"
-                alt="Center of Excellence in Biodiversity and Natural Resource Management campus in Rwanda"
+                src="/images/Coeb-Field.jfif"
+                alt="Center of Excellence in Biodiversity and Natural Resource Management field work in Rwanda"
                 fill
                 priority
                 sizes="(max-width: 900px) 100vw, 420px"
